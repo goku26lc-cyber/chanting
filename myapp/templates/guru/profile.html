@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Profile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    min-height:100vh;
+
+    background:
+    linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),
+    url('https://images.unsplash.com/photo-1519834785169-98be25ec3f84');
+
+    background-size:cover;
+    background-position:center;
+
+    padding:30px;
+}
+
+.profile-card{
+
+    max-width:1100px;
+
+    margin:auto;
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 8px 30px rgba(0,0,0,.3);
+}
+
+/* Header */
+
+.profile-header{
+
+    text-align:center;
+
+    padding:40px;
+
+    background:
+    linear-gradient(
+    135deg,
+    rgba(212,175,55,.25),
+    rgba(255,215,0,.12)
+    );
+}
+
+.profile-header img{
+
+    width:160px;
+    height:160px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:5px solid gold;
+}
+
+.profile-header h1{
+
+    color:white;
+
+    margin-top:15px;
+
+    font-family:'Cinzel',serif;
+}
+
+.profile-header p{
+
+    color:#f5d76e;
+
+    margin-top:5px;
+}
+
+/* Details */
+
+.profile-body{
+    padding:30px;
+}
+
+.info-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:20px;
+}
+
+.info-box{
+
+    background:
+    rgba(255,255,255,.08);
+
+    padding:18px;
+
+    border-radius:15px;
+
+    color:white;
+}
+
+.info-box h4{
+
+    color:gold;
+
+    margin-bottom:8px;
+}
+
+/* Buttons */
+
+.actions{
+
+    margin-top:30px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+}
+
+.btn{
+
+    padding:12px 25px;
+
+    border-radius:10px;
+
+    text-decoration:none;
+
+    color:white;
+
+    font-weight:500;
+}
+
+.edit{
+    background:#ff9800;
+}
+
+.password{
+    background:#1976d2;
+}
+
+.logout{
+    background:#d32f2f;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+    .info-grid{
+        grid-template-columns:1fr;
+    }
+
+    body{
+        padding:15px;
+    }
+
+    .profile-header img{
+        width:120px;
+        height:120px;
+    }
+
+    .profile-body{
+        padding:20px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="profile-card">
+
+    <div class="profile-header">
+
+        <img src="{{ guru.photo }}" alt="Guru">
+
+        <h1>{{ guru.name }}</h1>
+
+        <p>🕉 Spiritual Guru</p>
+
+    </div>
+
+    <div class="profile-body">
+
+        <div class="info-grid">
+
+            <div class="info-box">
+                <h4>Email</h4>
+                <p>{{ guru.email }}</p>
+            </div>
+
+            <div class="info-box">
+                <h4>Phone</h4>
+                <p>{{ guru.phone }}</p>
+            </div>
+
+            <div class="info-box">
+                <h4>Date of Birth</h4>
+                <p>{{ guru.dob }}</p>
+            </div>
+
+            <div class="info-box">
+                <h4>Place</h4>
+                <p>{{ guru.place }}</p>
+            </div>
+
+            <div class="info-box">
+                <h4>Post</h4>
+                <p>{{ guru.post }}</p>
+            </div>
+
+            <div class="info-box">
+                <h4>PIN</h4>
+                <p>{{ guru.pin }}</p>
+            </div>
+
+            <div class="info-box">
+                <h4>District</h4>
+                <p>{{ guru.district }}</p>
+            </div>
+
+            <div class="info-box">
+                <h4>State</h4>
+                <p>{{ guru.state }}</p>
+            </div>
+
+        </div>
+
+        <div class="actions">
+
+            <a href="/myapp/edit_guru_profile/"
+               class="btn edit">
+               <i class="fas fa-edit"></i>
+               Edit Profile
+            </a>
+
+            <a href="/myapp/changepassword_get/"
+               class="btn password">
+               <i class="fas fa-lock"></i>
+               Change Password
+            </a>
+
+            <a href="/myapp/logout/"
+               class="btn logout">
+               <i class="fas fa-sign-out-alt"></i>
+               Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

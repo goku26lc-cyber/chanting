@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Japa counter – realtime demo</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:420px;margin:2rem auto;padding:0 1rem;text-align:center}
+  input,button{font:inherit;padding:.6rem;margin:.25rem 0;width:100%;box-sizing:border-box}
+  #tap{font-size:2rem;padding:1.5rem;border-radius:50%;width:11rem;height:11rem;margin:1rem auto;display:block}
+  #count{font-size:3rem;font-weight:700} #log{font:12px monospace;text-align:left;max-height:9rem;overflow:auto;background:#f4f4f4;padding:.5rem}
+</style></head><body>
+<h2>🕉 Japa counter (realtime)</h2>
+<div id="login">
+  <input id="u" placeholder="email"><input id="p" type="password" placeholder="password">
+  <input id="m" placeholder="mantra id" value="1"><button onclick="start()">Login &amp; connect</button>
+</div>
+<div id="app" hidden>
+  <div id="name"></div><div id="count">0</div>
+  <div id="sub"></div>
+  <button id="tap" onclick="tap()">+1</button>
+</div>
+<pre id="log"></pre>
+<script>
+let ws, mantra, pending = 0, timer;
+const $ = id => document.getElementById(id);
+const log = t => { $('log').textContent = t + "\n" + $('log').textContent; };
+
+async function start() {
+  mantra = +$('m').value;
+  const r = await fetch('/api/v1/auth/login', {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({username:$('u').value, password:$('p').value})});
+  if (!r.ok) return log('login failed: ' + await r.text());
+  const {access_token} = await r.json();
+  connect(access_token);
+}
+function connect(token) {
+  ws = new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/api/v1/ws?token=${token}`);
+  ws.onopen  = () => { $('login').hidden = true; $('app').hidden = false; ws.send(JSON.stringify({type:'status', mantra_id:mantra})); };
+  ws.onclose = () => { log('disconnected, retrying…'); setTimeout(() => connect(token), 2000); };
+  ws.onmessage = e => {
+    const m = JSON.parse(e.data); log(e.data);
+    if (m.type === 'japa_update' && m.mantra_id === mantra) render(m);
+  };
+}
+function render(s) {
+  $('name').textContent = s.mantra_name;
+  $('count').textContent = s.daily_count;
+  $('sub').textContent = `today ${s.daily_count}/${s.daily_limit} · total ${s.total_chanted}/${s.total_goal}` +
+                         (s.daily_limit_reached ? ' · daily limit reached 🙏' : '');
+}
+// Tap = instant local feedback; taps are batched for 150 ms and sent as ONE message.
+function tap() {
+  pending++; $('count').textContent = +$('count').textContent + 1;
+  clearTimeout(timer);
+  timer = setTimeout(() => { ws.send(JSON.stringify({type:'chant', mantra_id:mantra, count:pending})); pending = 0; }, 150);
+}
+</script></body></html>

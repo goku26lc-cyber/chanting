@@ -1,0 +1,461 @@
+{% comment %} <!DOCTYPE html>
+<html>
+<head>
+    <title>Yathisha Chanting </title>
+</head>
+<body>
+    <h1>CHanting</h1>
+    <p>Welcome to my app!</p>
+    <a href="/myapp/add_guru/">Add Guru</a>
+    <a href="/myapp/view_guru/">View Guru</a>
+    <a href="/myapp/view_user/">View Users</a>
+    <a href="/myapp/changepassword_get/">Change Password</a>
+    <a href="/myapp/view_complaints/">View Complaints</a>
+    <a href="/myapp/logout/">Logout</a>
+</body>
+</html> {% endcomment %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Yathisha Chanting - Admin Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+:root{
+    --gold:#d4af37;
+    --gold-light:#f5d76e;
+    --dark:#121212;
+    --dark2:#1f1f1f;
+    --white:#ffffff;
+    --light:#f8f5ef;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:
+    radial-gradient(circle at top left,
+    rgba(212,175,55,.08),
+    transparent 35%),
+
+    radial-gradient(circle at bottom right,
+    rgba(212,175,55,.08),
+    transparent 35%),
+
+    #f8f5ef;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    position:fixed;
+    width:280px;
+    height:100vh;
+    left:0;
+    top:0;
+
+    background:
+    linear-gradient(
+    180deg,
+    #111111,
+    #1a1a1a,
+    #232323
+    );
+
+    overflow-y:auto;
+    box-shadow:5px 0 25px rgba(0,0,0,.25);
+}
+
+/* LOGO */
+
+.logo{
+    text-align:center;
+    padding:30px 15px;
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.om{
+    font-size:70px;
+    color:var(--gold);
+
+    animation:pulse 2s infinite;
+
+    text-shadow:
+    0 0 10px var(--gold),
+    0 0 20px var(--gold),
+    0 0 40px var(--gold);
+}
+
+@keyframes pulse{
+    50%{
+        transform:scale(1.12);
+    }
+}
+
+.logo h2{
+    font-family:'Cinzel',serif;
+    color:white;
+    margin-top:10px;
+    letter-spacing:2px;
+}
+
+.logo p{
+    color:#ccc;
+    font-size:13px;
+    margin-top:5px;
+}
+
+/* MENU */
+
+.menu{
+    margin-top:20px;
+}
+
+.menu a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:16px 28px;
+    transition:.3s;
+    font-size:15px;
+}
+
+.menu a i{
+    width:30px;
+    color:var(--gold);
+}
+
+.menu a:hover{
+    background:
+    linear-gradient(
+    90deg,
+    rgba(212,175,55,.15),
+    transparent
+    );
+
+    border-left:4px solid var(--gold);
+    padding-left:35px;
+}
+
+/* MAIN */
+
+.main{
+    margin-left:280px;
+    min-height:100vh;
+}
+
+/* TOPBAR */
+
+.topbar{
+    background:white;
+    margin:20px;
+    border-radius:20px;
+    padding:20px 30px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.topbar h1{
+    font-family:'Cinzel',serif;
+    color:#333;
+}
+
+.admin{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.admin img{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+}
+
+/* HERO SECTION */
+
+.hero{
+    margin:20px;
+    border-radius:25px;
+    overflow:hidden;
+
+    background:
+    linear-gradient(
+    rgba(0,0,0,.55),
+    rgba(0,0,0,.55)
+    ),
+    url('https://images.unsplash.com/photo-1519834785169-98be25ec3f84');
+
+    background-size:cover;
+    background-position:center;
+
+    padding:60px;
+    color:white;
+}
+
+.hero h2{
+    font-family:'Cinzel',serif;
+    font-size:48px;
+}
+
+.hero p{
+    margin-top:15px;
+    font-size:18px;
+    max-width:700px;
+}
+
+/* DIYA */
+
+.diya{
+    margin-top:25px;
+}
+
+.flame{
+    width:25px;
+    height:45px;
+    margin-left:20px;
+
+    background:gold;
+    border-radius:50%;
+
+    box-shadow:
+    0 0 20px gold,
+    0 0 40px orange,
+    0 0 60px yellow;
+
+    animation:flicker .4s infinite alternate;
+}
+
+@keyframes flicker{
+    from{transform:rotate(-3deg);}
+    to{transform:rotate(3deg);}
+}
+
+.lamp{
+    width:90px;
+    height:30px;
+    background:#8b4513;
+    border-radius:0 0 40px 40px;
+}
+
+/* COUNTERS */
+
+.cards{
+    margin:20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:22px;
+    padding:28px;
+
+    border-top:5px solid var(--gold);
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.08);
+
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card i{
+    font-size:40px;
+    color:var(--gold);
+}
+
+.card h2{
+    margin-top:15px;
+    font-size:40px;
+    color:#222;
+}
+
+.card p{
+    color:#666;
+}
+
+/* FOOTER */
+
+.footer{
+    text-align:center;
+    padding:25px;
+    color:#666;
+    font-size:16px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.sidebar{
+    width:100%;
+    height:auto;
+    position:relative;
+}
+
+.main{
+    margin-left:0;
+}
+
+.hero{
+    padding:35px;
+}
+
+.hero h2{
+    font-size:32px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        <div class="om">🕉</div>
+        <h2>YATHISHA</h2>
+        <p>Divine Chanting Platform</p>
+    </div>
+
+    <div class="menu">
+
+        <a href="/myapp/homepage/">
+            <i class="fas fa-house"></i> Dashboard
+        </a>
+
+        <a href="/myapp/add_guru/">
+            <i class="fas fa-user-plus"></i> Add Guru
+        </a>
+
+        <a href="/myapp/view_guru/">
+            <i class="fas fa-person-rays"></i> View Gurus
+        </a>
+
+        <a href="/myapp/view_users/">
+            <i class="fas fa-users"></i> View Devotees
+        </a>
+
+        <a href="/myapp/view_complaints/">
+            <i class="fas fa-comment-dots"></i> Complaints
+        </a>
+
+        <a href="/myapp/changepassword_get/">
+            <i class="fas fa-key"></i> Change Password
+        </a>
+
+        <a href="/myapp/logout_get/">
+            <i class="fas fa-right-from-bracket"></i> Logout
+        </a>
+
+    </div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h1>Admin Dashboard</h1>
+
+        <div class="admin">
+
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+
+            <div>
+                <strong>Administrator</strong><br>
+                <small>{% now "l, d F Y" %}</small>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- HERO -->
+
+    <div class="hero">
+
+        <h2>Welcome to Yathisha Chanting</h2>
+
+        <p>
+            Manage Gurus, Devotees, Mantras, Chanting Activities,
+            Spiritual Guidance and Ritual Practices from a
+            single divine platform.
+        </p>
+
+        <div class="diya">
+            <div class="flame"></div>
+            <div class="lamp"></div>
+        </div>
+
+    </div>
+
+    <!-- STATISTICS -->
+
+    <div class="cards">
+
+        <div class="card">
+            <i class="fas fa-person-rays"></i>
+            <h2>{{ guru_count }}</h2>
+            <p>Total Gurus</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-users"></i>
+            <h2>{{ user_count }}</h2>
+            <p>Total Devotees</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-book-open"></i>
+            <h2>{{ mantra_count }}</h2>
+            <p>Total Mantras</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-hands-praying"></i>
+            <h2>{{ chant_count }}</h2>
+            <p>Total Chantings</p>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        🪔 May Every Chant Lead To Inner Peace, Wisdom & Divine Blessings 🪔
+    </div>
+
+</div>
+
+</body>
+</html>
+

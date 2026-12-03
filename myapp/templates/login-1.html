@@ -1,0 +1,595 @@
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+   
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <h2 class="text-center">Login</h2>
+                <form action="/myapp/login_post/" method="post">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" class="form-control" id="username" name="username" placeholder="Enter your username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                </form>
+                <div class="text-center mt-3">
+                    <a href="#">Forgot Password?</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html> {% endcomment %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Yathisha Chanting Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    overflow-x:hidden;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    background:
+    linear-gradient(
+    rgba(0,0,0,.55),
+    rgba(0,0,0,.55)
+    ),
+    url('https://images.unsplash.com/photo-1519834785169-98be25ec3f84');
+
+    background-size:cover;
+    background-position:center center;
+    background-repeat:no-repeat;
+
+    position:relative;
+}
+
+/* Floating Background Glow */
+
+body::before{
+    content:"";
+    position:fixed;
+
+    width:450px;
+    height:450px;
+
+    background:
+    rgba(212,175,55,.15);
+
+    border-radius:50%;
+
+    top:-150px;
+    left:-150px;
+
+    filter:blur(80px);
+
+    animation:float1 8s infinite alternate;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+
+    width:350px;
+    height:350px;
+
+    background:
+    rgba(255,215,0,.12);
+
+    border-radius:50%;
+
+    bottom:-100px;
+    right:-100px;
+
+    filter:blur(80px);
+
+    animation:float2 10s infinite alternate;
+}
+
+@keyframes float1{
+
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(80px);
+    }
+}
+
+@keyframes float2{
+
+    from{
+        transform:translateX(0);
+    }
+
+    to{
+        transform:translateX(-80px);
+    }
+}
+
+/* Login Card */
+
+.login-card{
+
+    position:relative;
+    z-index:10;
+
+    width:90%;
+    max-width:420px;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    background:
+    rgba(255,255,255,.12);
+
+    backdrop-filter:blur(18px);
+
+    border:
+    1px solid rgba(255,255,255,.2);
+
+    box-shadow:
+    0 8px 32px rgba(0,0,0,.25);
+
+    animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Om Symbol */
+
+.om{
+
+    text-align:center;
+
+    font-size:clamp(45px,8vw,70px);
+
+    color:#FFD700;
+
+    animation:pulse 2s infinite;
+
+    text-shadow:
+    0 0 10px #FFD700,
+    0 0 20px #FFD700,
+    0 0 40px #FFD700;
+}
+
+@keyframes pulse{
+
+    50%{
+        transform:scale(1.15);
+    }
+}
+
+/* Heading */
+
+h2{
+
+    font-family:'Cinzel',serif;
+
+    text-align:center;
+
+    color:white;
+
+    font-size:clamp(24px,4vw,36px);
+
+    margin-top:10px;
+}
+
+.subtitle{
+
+    text-align:center;
+
+    color:#f8e8a0;
+
+    margin-top:10px;
+    margin-bottom:25px;
+}
+
+/* Diya */
+
+.diya{
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    margin-bottom:25px;
+}
+
+.flame{
+
+    width:20px;
+    height:35px;
+
+    background:gold;
+
+    border-radius:50%;
+
+    box-shadow:
+    0 0 15px gold,
+    0 0 30px orange,
+    0 0 50px yellow;
+
+    animation:flicker .4s infinite alternate;
+}
+
+@keyframes flicker{
+
+    from{
+        transform:rotate(-3deg);
+    }
+
+    to{
+        transform:rotate(3deg);
+    }
+}
+
+.lamp{
+
+    width:70px;
+    height:22px;
+
+    background:#8B4513;
+
+    border-radius:0 0 40px 40px;
+}
+
+/* Form */
+
+.form-group{
+    margin-bottom:18px;
+}
+
+label{
+
+    color:white;
+
+    margin-bottom:6px;
+
+    display:block;
+}
+
+.input-box{
+    position:relative;
+}
+
+.input-box i{
+
+    position:absolute;
+
+    left:15px;
+    top:15px;
+
+    color:#d4af37;
+}
+
+.form-control{
+
+    width:100%;
+
+    padding:12px 12px 12px 45px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:
+    rgba(255,255,255,.15);
+
+    color:white;
+
+    outline:none;
+
+    font-size:15px;
+}
+
+.form-control::placeholder{
+    color:#ddd;
+}
+
+.form-control:focus{
+
+    background:
+    rgba(255,255,255,.20);
+
+    box-shadow:
+    0 0 10px rgba(255,215,0,.3);
+}
+
+/* Button */
+
+.login-btn{
+
+    width:100%;
+
+    border:none;
+
+    padding:14px;
+
+    border-radius:12px;
+
+    background:
+    linear-gradient(
+    90deg,
+    #d4af37,
+    #FFD700
+    );
+
+    color:black;
+
+    font-weight:600;
+
+    font-size:15px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.login-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 5px 20px rgba(255,215,0,.4);
+}
+
+/* Forgot Password */
+
+.forgot{
+
+    text-align:center;
+
+    margin-top:15px;
+}
+
+.forgot a{
+
+    color:#FFD700;
+
+    text-decoration:none;
+
+    transition:.3s;
+}
+
+.forgot a:hover{
+    color:white;
+}
+
+/* Footer */
+
+.footer{
+
+    text-align:center;
+
+    color:#eee;
+
+    margin-top:20px;
+
+    font-size:13px;
+}
+
+/* Tablet */
+
+@media (max-width:768px){
+
+    .login-card{
+        padding:30px 25px;
+    }
+
+    .subtitle{
+        font-size:14px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width:480px){
+
+    body{
+        padding:15px;
+    }
+
+    .login-card{
+
+        width:100%;
+
+        padding:25px 20px;
+
+        border-radius:20px;
+    }
+
+    label{
+        font-size:14px;
+    }
+
+    .form-control{
+
+        font-size:14px;
+
+        padding:12px 12px 12px 42px;
+    }
+
+    .input-box i{
+        top:14px;
+    }
+
+    .login-btn{
+
+        font-size:14px;
+
+        padding:12px;
+    }
+
+    .footer{
+        font-size:11px;
+    }
+}
+
+/* Large Desktop */
+
+@media (min-width:1400px){
+
+    .login-card{
+
+        max-width:500px;
+
+        padding:50px;
+    }
+}
+
+/* Smaller Glow for Mobile */
+
+@media(max-width:600px){
+
+    body::before,
+    body::after{
+
+        width:220px;
+        height:220px;
+    }
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="login-card">
+
+    <div class="om">🕉</div>
+
+    <h2>Yathisha Chanting</h2>
+
+    <p class="subtitle">
+        Divine Spiritual Portal
+    </p>
+
+    <div class="diya">
+        <div class="flame"></div>
+        <div class="lamp"></div>
+    </div>
+
+    <form action="/myapp/login_post/" method="post">
+
+        {% csrf_token %}
+
+        <div class="form-group">
+
+            <label>Username</label>
+
+            <div class="input-box">
+
+                <i class="fas fa-user"></i>
+
+                <input
+                    type="text"
+                    name="username"
+                    class="form-control"
+                    placeholder="Enter Username"
+                    required>
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Password</label>
+
+            <div class="input-box">
+
+                <i class="fas fa-lock"></i>
+
+                <input
+                    type="password"
+                    name="password"
+                    class="form-control"
+                    placeholder="Enter Password"
+                    required>
+
+            </div>
+
+        </div>
+
+        <button
+            type="submit"
+            class="login-btn">
+
+            <i class="fas fa-sign-in-alt"></i>
+            Login
+
+        </button>
+
+    </form>
+
+    <div class="forgot">
+        <a href="#">Forgot Password?</a>
+    </div>
+
+    <div class="footer">
+        🪔 May Every Chant Bring Peace & Divine Blessings 🪔
+    </div>
+
+</div>
+
+</body>
+</html>

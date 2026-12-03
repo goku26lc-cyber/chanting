@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Reply Complaint</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    background:
+    linear-gradient(
+    rgba(0,0,0,.7),
+    rgba(0,0,0,.7)
+    ),
+    url('https://images.unsplash.com/photo-1519834785169-98be25ec3f84');
+
+    background-size:cover;
+    background-position:center;
+}
+
+.card{
+
+    width:100%;
+    max-width:700px;
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:25px;
+
+    padding:35px;
+
+    border:1px solid rgba(255,255,255,.15);
+
+    box-shadow:
+    0 8px 30px rgba(0,0,0,.25);
+}
+
+.om{
+
+    text-align:center;
+
+    font-size:55px;
+
+    color:#FFD700;
+
+    margin-bottom:10px;
+}
+
+h2{
+
+    text-align:center;
+
+    color:white;
+
+    font-family:'Cinzel',serif;
+
+    margin-bottom:25px;
+}
+
+label{
+
+    color:white;
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-weight:500;
+}
+
+.complaint-box{
+
+    background:rgba(255,255,255,.1);
+
+    padding:15px;
+
+    border-radius:10px;
+
+    color:white;
+
+    margin-bottom:20px;
+}
+
+textarea{
+
+    width:100%;
+
+    height:150px;
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:15px;
+
+    resize:none;
+
+    font-family:'Poppins',sans-serif;
+
+    outline:none;
+}
+
+.btn{
+
+    width:100%;
+
+    margin-top:20px;
+
+    border:none;
+
+    padding:14px;
+
+    border-radius:12px;
+
+    background:
+    linear-gradient(
+    90deg,
+    #d4af37,
+    #FFD700
+    );
+
+    color:black;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 5px 20px rgba(255,215,0,.4);
+}
+
+.back{
+
+    display:inline-block;
+
+    margin-bottom:15px;
+
+    color:#FFD700;
+
+    text-decoration:none;
+}
+
+@media(max-width:600px){
+
+    .card{
+        padding:20px;
+    }
+
+    textarea{
+        height:120px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="card">
+
+    <a href="/myapp/view_complaints/" class="back">
+        <i class="fas fa-arrow-left"></i> Back
+    </a>
+
+    <div class="om">🕉</div>
+
+    <h2>Reply to Complaint</h2>
+
+    <form action="/myapp/reply_complaint_post/" method="post">
+
+        {% csrf_token %}
+
+        <input
+            type="hidden"
+            name="complaint_id"
+            value="{{ complaint.id }}">
+
+        <label>User Complaint</label>
+
+        <div class="complaint-box">
+            {{ complaint.complaint }}
+        </div>
+
+        <label>Your Reply</label>
+
+        <textarea
+            name="reply"
+            placeholder="Type your reply here..."
+            required></textarea>
+
+        <button
+            type="submit"
+            class="btn">
+
+            <i class="fas fa-paper-plane"></i>
+            Send Reply
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

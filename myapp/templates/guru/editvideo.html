@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Edit Spiritual Video</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    background:
+    linear-gradient(
+    rgba(0,0,0,.75),
+    rgba(0,0,0,.75)
+    ),
+    url('https://images.unsplash.com/photo-1519834785169-98be25ec3f84');
+
+    background-size:cover;
+    background-position:center;
+}
+
+.card{
+
+    width:100%;
+    max-width:800px;
+
+    background:
+    rgba(255,255,255,.12);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:25px;
+
+    padding:35px;
+
+    box-shadow:
+    0 8px 30px rgba(0,0,0,.35);
+}
+
+.header{
+
+    text-align:center;
+
+    margin-bottom:25px;
+}
+
+.header h1{
+
+    color:white;
+
+    font-family:'Cinzel',serif;
+
+    margin-bottom:10px;
+}
+
+.header p{
+
+    color:#f5d76e;
+}
+
+.current-video{
+
+    text-align:center;
+
+    margin-bottom:25px;
+}
+
+.current-video video{
+
+    width:100%;
+    max-width:500px;
+
+    border-radius:15px;
+
+    border:3px solid gold;
+}
+
+.form-group{
+
+    margin-bottom:18px;
+}
+
+label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    color:white;
+
+    font-weight:500;
+}
+
+input[type="text"],
+textarea{
+
+    width:100%;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:12px;
+
+    outline:none;
+
+    background:
+    rgba(255,255,255,.15);
+
+    color:white;
+}
+
+textarea{
+
+    resize:none;
+
+    height:130px;
+}
+
+input[type="file"]{
+
+    width:100%;
+
+    padding:10px;
+
+    color:white;
+}
+
+.btn{
+
+    width:100%;
+
+    border:none;
+
+    padding:14px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    background:
+    linear-gradient(
+    90deg,
+    #d4af37,
+    #FFD700
+    );
+
+    transition:.3s;
+}
+
+.btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 5px 20px rgba(255,215,0,.4);
+}
+
+.back-btn{
+
+    display:block;
+
+    text-align:center;
+
+    margin-top:15px;
+
+    color:#FFD700;
+
+    text-decoration:none;
+}
+
+.back-btn:hover{
+    color:white;
+}
+
+@media(max-width:768px){
+
+    .card{
+        padding:25px;
+    }
+
+    .header h1{
+        font-size:24px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="card">
+
+    <div class="header">
+
+        <h1>🎥 Edit Spiritual Video</h1>
+
+        <p>
+            Update your devotional video details
+        </p>
+
+    </div>
+
+    <div class="current-video">
+
+        <video controls>
+            <source src="{{ video.video }}" type="video/mp4">
+        </video>
+
+    </div>
+
+    <form action="/myapp/edit_video_post/" 
+          method="post"
+          enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <input type="hidden"
+               name="id"
+               value="{{ video.id }}">
+
+        <div class="form-group">
+
+            <label>
+                Video Title
+            </label>
+
+            <input type="text"
+                   name="title"
+                   value="{{ video.title }}"
+                   required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>
+                Description
+            </label>
+
+            <textarea
+                name="description"
+                required>{{ video.description }}</textarea>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>
+                Replace Video (Optional)
+            </label>
+
+            <input type="file"
+                   name="video"
+                   accept="video/*">
+
+        </div>
+
+        <button
+            type="submit"
+            class="btn">
+
+            <i class="fas fa-save"></i>
+            Update Video
+
+        </button>
+
+    </form>
+
+    <a href="/myapp/view_video/"
+       class="back-btn">
+
+        ← Back to Videos
+
+    </a>
+
+</div>
+
+</body>
+</html>
+

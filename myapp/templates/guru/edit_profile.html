@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Edit Guru Profile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    background:
+    linear-gradient(
+    rgba(0,0,0,.75),
+    rgba(0,0,0,.75)
+    ),
+    url('https://images.unsplash.com/photo-1519834785169-98be25ec3f84');
+
+    background-size:cover;
+    background-position:center;
+}
+
+.form-card{
+
+    width:100%;
+    max-width:850px;
+
+    background:
+    rgba(255,255,255,.12);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:25px;
+
+    padding:35px;
+
+    box-shadow:
+    0 8px 30px rgba(0,0,0,.3);
+}
+
+h2{
+
+    text-align:center;
+
+    color:white;
+
+    margin-bottom:25px;
+
+    font-family:'Cinzel',serif;
+}
+
+.profile-image{
+
+    text-align:center;
+
+    margin-bottom:20px;
+}
+
+.profile-image img{
+
+    width:140px;
+    height:140px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:4px solid gold;
+}
+
+.form-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:15px;
+}
+
+.form-group{
+
+    display:flex;
+
+    flex-direction:column;
+}
+
+label{
+
+    color:white;
+
+    margin-bottom:5px;
+}
+
+input{
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:10px;
+
+    outline:none;
+}
+
+.full{
+    grid-column:1/-1;
+}
+
+.btn{
+
+    width:100%;
+
+    margin-top:25px;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    background:
+    linear-gradient(
+    90deg,
+    #d4af37,
+    #FFD700
+    );
+}
+
+@media(max-width:768px){
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .form-card{
+        padding:25px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="form-card">
+
+    <h2>🕉 Edit Guru Profile</h2>
+
+    <div class="profile-image">
+
+        <img src="{{ guru.photo }}">
+
+    </div>
+
+    <form
+    action="/myapp/edit_guru_profile_post/"
+    method="post"
+    enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Name</label>
+                <input
+                type="text"
+                name="name"
+                value="{{ guru.name }}"
+                required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input
+                type="email"
+                name="email"
+                value="{{ guru.email }}"
+                required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone</label>
+                <input
+                type="text"
+                name="phone"
+                value="{{ guru.phone }}"
+                required>
+            </div>
+
+            <div class="form-group">
+                <label>DOB</label>
+                <input
+                type="date"
+                name="dob"
+                value="{{ guru.dob|date:'Y-m-d' }}"
+                required>
+            </div>
+
+            <div class="form-group">
+                <label>Place</label>
+                <input
+                type="text"
+                name="place"
+                value="{{ guru.place }}"
+                required>
+            </div>
+
+            <div class="form-group">
+                <label>PIN</label>
+                <input
+                type="text"
+                name="pin"
+                value="{{ guru.pin }}"
+                required>
+            </div>
+
+            <div class="form-group">
+                <label>Post</label>
+                <input
+                type="text"
+                name="post"
+                value="{{ guru.post }}"
+                required>
+            </div>
+
+            <div class="form-group">
+                <label>District</label>
+                <input
+                type="text"
+                name="district"
+                value="{{ guru.district }}"
+                required>
+            </div>
+
+            <div class="form-group">
+                <label>State</label>
+                <input
+                type="text"
+                name="state"
+                value="{{ guru.state }}"
+                required>
+            </div>
+
+            <div class="form-group">
+                <label>New Photo</label>
+                <input
+                type="file"
+                name="photo">
+            </div>
+
+        </div>
+
+        <button
+        type="submit"
+        class="btn">
+
+            Update Profile
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

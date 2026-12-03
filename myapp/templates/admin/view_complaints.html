@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>View Complaints</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+
+    background:
+    linear-gradient(
+    rgba(0,0,0,.7),
+    rgba(0,0,0,.7)
+    ),
+    url('https://images.unsplash.com/photo-1519834785169-98be25ec3f84');
+
+    background-size:cover;
+    background-position:center;
+    min-height:100vh;
+    padding:40px;
+}
+
+.container{
+    max-width:1400px;
+    margin:auto;
+}
+
+.header{
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+}
+
+.header h1{
+    font-family:'Cinzel',serif;
+    font-size:42px;
+}
+
+.header p{
+    color:#f5d76e;
+    margin-top:10px;
+}
+
+.card{
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:25px;
+
+    padding:25px;
+
+    box-shadow:
+    0 8px 30px rgba(0,0,0,.25);
+
+    border:1px solid rgba(255,255,255,.15);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+
+    background:#d4af37;
+
+    color:black;
+
+    padding:15px;
+
+    text-align:left;
+}
+
+td{
+
+    padding:15px;
+
+    color:white;
+
+    border-bottom:
+    1px solid rgba(255,255,255,.1);
+}
+
+tr:hover{
+
+    background:
+    rgba(255,255,255,.05);
+}
+
+.pending{
+
+    background:#dc3545;
+
+    color:white;
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    font-size:12px;
+}
+
+.replied{
+
+    background:#28a745;
+
+    color:white;
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    font-size:12px;
+}
+
+.btn{
+
+    text-decoration:none;
+
+    padding:8px 15px;
+
+    border-radius:8px;
+
+    color:white;
+
+    font-size:14px;
+
+    transition:.3s;
+}
+
+.reply-btn{
+    background:#d4af37;
+    color:black;
+}
+
+.reply-btn:hover{
+    background:#f5d76e;
+}
+
+.back-btn{
+
+    display:inline-block;
+
+    margin-bottom:20px;
+
+    background:#d4af37;
+
+    color:black;
+
+    padding:10px 20px;
+
+    border-radius:10px;
+
+    text-decoration:none;
+}
+
+.back-btn:hover{
+    background:#f5d76e;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <a href="/myapp/homepage/" class="back-btn">
+        <i class="fas fa-arrow-left"></i>
+        Dashboard
+    </a>
+
+    <div class="header">
+
+        <h1>🪔 Complaint Management</h1>
+
+        <p>
+            Review and Respond to Devotee Complaints
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <table>
+
+            <tr>
+
+                <th>#</th>
+
+                <th>User</th>
+
+                <th>Date</th>
+
+                <th>Complaint</th>
+
+                <th>Status</th>
+
+                <th>Action</th>
+
+            </tr>
+
+            {% for i in complaints %}
+
+            <tr>
+
+                <td>{{ forloop.counter }}</td>
+
+                <td>{{ i.USER.name }}</td>
+
+                <td>{{ i.date }}</td>
+
+                <td>{{ i.complaint }}</td>
+
+                <td>
+
+                    {% if i.status == 'Pending' %}
+
+                        <span class="pending">
+                            Pending
+                        </span>
+
+                    {% else %}
+
+                        <span class="replied">
+                            Replied
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    <a href="/myapp/reply_complaint/{{ i.id }}/"
+                       class="btn reply-btn">
+
+                        <i class="fas fa-reply"></i>
+
+                        Reply
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="6"
+                    style="text-align:center;">
+
+                    No Complaints Found
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

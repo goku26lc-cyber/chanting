@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Guru</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+        }
+
+        .container{
+            width:700px;
+            margin:30px auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0px 0px 10px rgba(0,0,0,.2);
+        }
+
+        h2{
+            text-align:center;
+        }
+
+        label{
+            font-weight:bold;
+            display:block;
+            margin-top:10px;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin-top:5px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            margin-top:20px;
+            background:#28a745;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        img{
+            margin-top:10px;
+            border-radius:5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Edit Guru</h2>
+
+    <form method="post" action="/myapp/edit_guru_post/" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="hidden" name="id" value="{{ guru.id }}">
+
+        <label>Name</label>
+        <input type="text" name="name" value="{{ guru.name }}" required>
+
+        <label>Email</label>
+        <input type="email" name="email" value="{{ guru.email }}" required>
+
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ guru.phone }}" required>
+
+        <label>Date of Birth</label>
+        <input type="date" name="dob" value="{{ guru.dob|date:'Y-m-d' }}" required>
+
+        <label>Place</label>
+        <input type="text" name="place" value="{{ guru.place }}" required>
+
+        <label>Pin</label>
+        <input type="text" name="pin" value="{{ guru.pin }}" required>
+
+        <label>Post</label>
+        <input type="text" name="post" value="{{ guru.post }}" required>
+
+        <label>District</label>
+        <input type="text" name="district" value="{{ guru.district }}" required>
+
+        <label>State</label>
+        <input type="text" name="state" value="{{ guru.state }}" required>
+
+        <label>Current Photo</label>
+        {% if guru.photo %}
+            <img src="{{ guru.photo }}" width="120">
+        {% endif %}
+
+        <label>Change Photo</label>
+        <input type="file" name="photo">
+
+        <button type="submit">Update Guru</button>
+    </form>
+</div>
+
+</body>
+</html>
+

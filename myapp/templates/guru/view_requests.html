@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>User Requests</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    min-height:100vh;
+
+    padding:30px;
+
+    background:
+    linear-gradient(
+    rgba(0,0,0,.75),
+    rgba(0,0,0,.75)
+    ),
+    url('https://images.unsplash.com/photo-1519834785169-98be25ec3f84');
+
+    background-size:cover;
+    background-position:center;
+}
+
+/* Header */
+
+.header{
+
+    text-align:center;
+
+    margin-bottom:30px;
+}
+
+.header h1{
+
+    color:white;
+
+    font-family:'Cinzel',serif;
+
+    margin-bottom:10px;
+}
+
+.header p{
+
+    color:#f5d76e;
+}
+
+/* Grid */
+
+.request-container{
+
+    max-width:1400px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(330px,1fr));
+
+    gap:25px;
+}
+
+/* Card */
+
+.request-card{
+
+    background:
+    rgba(255,255,255,.12);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:25px;
+
+    padding:25px;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,.3);
+
+    transition:.3s;
+}
+
+.request-card:hover{
+
+    transform:translateY(-5px);
+}
+
+.user-image{
+
+    text-align:center;
+
+    margin-bottom:15px;
+}
+
+.user-image img{
+
+    width:100px;
+    height:100px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:4px solid gold;
+}
+
+.user-name{
+
+    text-align:center;
+
+    color:white;
+
+    font-size:20px;
+
+    font-weight:600;
+
+    margin-bottom:15px;
+}
+
+.details{
+
+    color:white;
+
+    line-height:1.9;
+}
+
+.details span{
+
+    color:#FFD700;
+
+    font-weight:600;
+}
+
+.actions{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-top:20px;
+}
+
+.btn{
+
+    flex:1;
+
+    text-decoration:none;
+
+    text-align:center;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    color:white;
+
+    font-weight:500;
+}
+
+.approve{
+
+    background:#28a745;
+}
+
+.reject{
+
+    background:#dc3545;
+}
+
+.approve:hover{
+    background:#218838;
+}
+
+.reject:hover{
+    background:#c82333;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+    body{
+        padding:15px;
+    }
+
+    .actions{
+
+        flex-direction:column;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+
+    <h1>🕉 User Requests</h1>
+
+    <p>
+        Devotees requesting spiritual guidance
+    </p>
+
+</div>
+
+<div class="request-container">
+
+{% for i in requests %}
+
+<div class="request-card">
+
+    <div class="user-image">
+
+        <img src="{{ i.USER.photo }}"
+             alt="User">
+
+    </div>
+
+    <div class="user-name">
+
+        {{ i.USER.name }}
+
+    </div>
+
+    <div class="details">
+
+        <p>
+            <span>Email:</span>
+            {{ i.USER.email }}
+        </p>
+
+        <p>
+            <span>Phone:</span>
+            {{ i.USER.phone }}
+        </p>
+
+        <p>
+            <span>Gender:</span>
+            {{ i.USER.gender }}
+        </p>
+
+        <p>
+            <span>Birth Star:</span>
+            {{ i.USER.birthstar }}
+        </p>
+
+        <p>
+            <span>District:</span>
+            {{ i.USER.district }}
+        </p>
+
+        <p>
+            <span>Request Date:</span>
+            {{ i.req_date }}
+        </p>
+
+    </div>
+
+    <div class="actions">
+
+        <a href="/myapp/guru_approve_request/{{ i.id }}/"
+           class="btn approve">
+
+            <i class="fas fa-check"></i>
+            Approve
+
+        </a>
+
+        <a href="/myapp/guru_reject_request/{{ i.id }}/"
+           class="btn reject">
+
+            <i class="fas fa-times"></i>
+            Reject
+
+        </a>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<h2 style="color:white;text-align:center;">
+    No Pending Requests
+</h2>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
